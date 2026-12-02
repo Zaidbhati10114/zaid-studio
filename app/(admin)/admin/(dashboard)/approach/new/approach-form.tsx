@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Loader2, Sparkles } from "lucide-react";
+import { Check, Copy, Loader2, Sparkles, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -199,6 +199,23 @@ export function ApproachForm() {
     }
   }
 
+  function handleReset() {
+    if (isGenerating || isRegenerating) {
+      return;
+    }
+
+    setBusinessName("");
+    setBusinessDetails("");
+    setHasWebsite(null);
+    setExtraNotes("");
+
+    setMessages([]);
+    setMessage(null);
+
+    setError(null);
+    setCopiedMessageId(null);
+  }
+
   const previousMessages = messages.slice(1);
 
   return (
@@ -304,19 +321,31 @@ export function ApproachForm() {
               </div>
             )}
 
-            <Button type="submit" disabled={isGenerating} className="w-full">
-              {isGenerating ? (
-                <>
-                  <Loader2 className="size-4 animate-spin" />
-                  Generating message...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="size-4" />
-                  Generate Message
-                </>
-              )}
-            </Button>
+            <div className="flex gap-3">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleReset}
+                disabled={isGenerating || isRegenerating}
+              >
+                <RotateCcw className="size-4" />
+                Reset
+              </Button>
+
+              <Button type="submit" disabled={isGenerating} className="flex-1">
+                {isGenerating ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" />
+                    Generating message...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="size-4" />
+                    Generate Message
+                  </>
+                )}
+              </Button>
+            </div>
           </form>
         </CardContent>
       </Card>
