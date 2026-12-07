@@ -5,11 +5,13 @@ export async function createApproachLead({
     businessDetails,
     hasWebsite,
     extraNotes,
+    includeFirmDetails,
 }: {
     businessName: string;
     businessDetails: string;
     hasWebsite: boolean;
     extraNotes?: string | null;
+    includeFirmDetails?: boolean;
 }) {
     const { data, error } = await supabaseAdmin
         .from("approach_leads")
@@ -19,6 +21,10 @@ export async function createApproachLead({
             has_website: hasWebsite,
             extra_notes: extraNotes ?? null,
             status: "new",
+            // Omitted when not provided, so the DB default (false) applies
+            ...(includeFirmDetails !== undefined && {
+                include_firm_details: includeFirmDetails,
+            }),
         })
         .select("*")
         .single();

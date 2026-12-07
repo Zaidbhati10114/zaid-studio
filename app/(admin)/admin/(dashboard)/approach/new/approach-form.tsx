@@ -22,6 +22,7 @@ export function ApproachForm() {
   const [businessDetails, setBusinessDetails] = useState("");
   const [hasWebsite, setHasWebsite] = useState<boolean | null>(null);
   const [extraNotes, setExtraNotes] = useState("");
+  const [includeFirmDetails, setIncludeFirmDetails] = useState(false);
 
   const [messages, setMessages] = useState<GeneratedMessage[]>([]);
   const [message, setMessage] = useState<GeneratedMessage | null>(null);
@@ -72,6 +73,7 @@ export function ApproachForm() {
           businessDetails: trimmedBusinessDetails,
           hasWebsite,
           extraNotes: extraNotes.trim(),
+          includeFirmDetails,
         }),
       });
 
@@ -214,6 +216,7 @@ export function ApproachForm() {
 
     setError(null);
     setCopiedMessageId(null);
+    setIncludeFirmDetails(false);
   }
 
   const previousMessages = messages.slice(1);
@@ -292,6 +295,37 @@ export function ApproachForm() {
 
                   <span className="mt-1 block text-xs text-muted-foreground">
                     They do not have one
+                  </span>
+                </button>
+              </div>
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={includeFirmDetails}
+                  onClick={() => setIncludeFirmDetails((value) => !value)}
+                  disabled={isGenerating}
+                  className={`flex w-full items-center justify-between rounded-lg border px-4 py-3 text-left text-sm transition-colors ${
+                    includeFirmDetails
+                      ? "border-primary bg-primary/5 text-foreground"
+                      : "border-border hover:bg-muted/50"
+                  }`}
+                >
+                  <span>
+                    <span className="font-medium">Include my firm details</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      Adds Zaid Studio and a clickable portfolio link
+                    </span>
+                  </span>
+
+                  <span
+                    className={`flex size-5 items-center justify-center rounded border ${
+                      includeFirmDetails
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border"
+                    }`}
+                  >
+                    {includeFirmDetails && <Check className="size-3" />}
                   </span>
                 </button>
               </div>

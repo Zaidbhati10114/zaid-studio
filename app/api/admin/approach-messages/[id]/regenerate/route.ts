@@ -18,6 +18,7 @@ export async function POST(
             businessDetails: lead.business_details,
             hasWebsite: lead.has_website,
             extraNotes: lead.extra_notes,
+            includeFirmDetails: lead.include_firm_details ?? false,
         });
 
         const message = await createApproachMessage({
