@@ -31,6 +31,8 @@ export async function POST(request: NextRequest) {
     try {
         const body = await request.json();
 
+
+
         const businessName =
             typeof body.businessName === "string"
                 ? body.businessName.trim()
@@ -47,6 +49,7 @@ export async function POST(request: NextRequest) {
                 : null;
 
         const hasWebsite = body.hasWebsite === true;
+        const includeFirmDetails = body.includeFirmDetails === true;
 
         if (!businessName) {
             return NextResponse.json(
@@ -73,6 +76,7 @@ export async function POST(request: NextRequest) {
             businessDetails,
             hasWebsite,
             extraNotes,
+            includeFirmDetails,
         });
 
         try {
@@ -81,6 +85,7 @@ export async function POST(request: NextRequest) {
                 businessDetails,
                 hasWebsite,
                 extraNotes,
+                includeFirmDetails,
             });
 
             const message = await createApproachMessage({

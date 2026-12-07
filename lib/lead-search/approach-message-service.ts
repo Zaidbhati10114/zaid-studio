@@ -1,10 +1,12 @@
 import { callAIWithFallback } from "@/lib/validation/ai-providers";
+import { FIRM_PROFILE } from "@/lib/firm-profile";
 
 type GenerateApproachMessageInput = {
     businessName: string;
     businessDetails: string;
     hasWebsite: boolean;
     extraNotes?: string | null;
+    includeFirmDetails?: boolean;
 };
 
 type ApproachMessageResponse = {
@@ -16,6 +18,7 @@ export async function generateApproachMessage({
     businessDetails,
     hasWebsite,
     extraNotes,
+    includeFirmDetails = false,
 }: GenerateApproachMessageInput) {
     const websiteContext = hasWebsite
         ? `
@@ -37,6 +40,21 @@ You may mention helping them establish a strong online presence with
 a professional website.
 `;
 
+    const firmContext = includeFirmDetails
+        ? `
+Sender details:
+- Write in first person singular ("I"), because this is a solo studio owner.
+- Introduce the firm by name exactly once, naturally
+  (for example: "I run ${FIRM_PROFILE.name}").
+- Do NOT include any URL, link, or website address in the message.
+  A portfolio link is added automatically afterwards.
+`
+        : `
+Sender details:
+- Do not mention a specific firm name.
+- Do NOT include any URL, link, or website address in the message.
+`;
+
     const prompt = `
 You are helping a small web development agency write a short,
 personalized first-contact message to a potential business client.
@@ -48,6 +66,8 @@ Business details:
 ${businessDetails}
 
 ${websiteContext}
+
+${firmContext}
 
 Additional notes:
 ${extraNotes?.trim() || "None"}
@@ -121,11 +141,22 @@ The outreach message must clearly communicate at least one of these services.
         throw new Error("AI returned an invalid approach message.");
     }
 
-    const message = result.message.trim();
+    // Strip any URL the model may have written on its own
+    const body = result.message
+        .replace(/https?:\/\/\S+/gi, "")
+        .replace(/www\.\S+/gi, "")
+        .replace(/[ \t]{2,}/g, " ")
+        .trim();
 
-    if (!message) {
+    if (!body) {
         throw new Error("AI returned an empty approach message.");
     }
 
-    return message;
+    if (!includeFirmDetails) {
+        return body;
+    }
+
+    // Link on its own line, plain text, nothing after it,
+    // so WhatsApp / Instagram make it clickable when pasted.
+    return `${body}\n\nSee our work:\n${FIRM_PROFILE.websiteUrl}`;
 }
