@@ -1,120 +1,85 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
-const projects = [
+/* ───────────────────────── DATA ───────────────────────── */
+
+const clientStory = {
+  name: "Ashabi Clinic",
+  where: "Healthcare · Sangli, Maharashtra",
+  href: "https://ashabiclinic.com",
+  caseStudyHref: "/work/ashabi-clinic", // change to your real case-study route
+  before:
+    "About 30 patients a day, all walk-ins, with no way to book ahead and no website.",
+  did: "I built the clinic's website, online booking, an admin page for the doctor, automatic email confirmations, and its Google Maps profile. I still maintain it.",
+  beforeList: [
+    "Walk-ins only, first come first served",
+    "Cancelling meant calling the clinic",
+    "Doctor started the day not knowing who was coming",
+    "Not on Google Maps",
+  ],
+  afterList: [
+    "Book online at any hour",
+    "Cancel from the confirmation email",
+    "Doctor sees the full day every morning",
+    "Found on Google Maps",
+  ],
+  stats: [
+    { value: "30+", label: "patients a day" },
+    { value: "0", label: "calls needed to cancel" },
+  ],
+};
+
+const products = [
   {
-    num: "01",
-    name: "AI JSON Generator",
-    tagline: "AI-powered mock data SaaS with live API endpoints",
-    desc: "Developed a SaaS platform that lets developers generate custom JSON mock data instantly and access it via persistent URLs — no backend required. Built with a no-signup, credit-card-free model for instant adoption.",
-    tags: ["Next.js", "Gemini API", "SaaS", "TypeScript"],
-    results: [
-      "Zero friction onboarding — no signup required",
-      "Live persistent API endpoints per dataset",
-      "Used by developers across 10+ countries",
-    ],
-    href: "https://json-generator-mu.vercel.app",
-    color: "from-blue-500/10 to-indigo-500/5",
-    iconBg: "bg-blue-500/15 border-blue-500/20",
-    icon: "⚡",
-    year: "2026",
-  },
-  {
-    num: "02",
-    name: "Mock Builder",
-    tagline: "Collaborative AI mock data generator for dev teams",
-    desc: "A team-focused SaaS for generating, editing, and managing realistic mock datasets. Built flexible data customization algorithms that produce structurally accurate sample data across any schema.",
-    tags: ["Next.js", "AI", "SaaS", "PostgreSQL"],
-    results: [
-      "Team collaboration with shared workspaces",
-      "Custom schema definition and export",
-      "Supports JSON, CSV, and SQL output formats",
-    ],
-    href: "https://mock-builder-git-main-zaidbhati10114s-projects.vercel.app/",
-    color: "from-purple-500/10 to-violet-500/5",
-    iconBg: "bg-purple-500/15 border-purple-500/20",
-    icon: "🧩",
-    year: "2023",
-  },
-  {
-    num: "03",
     name: "Creatify",
-    tagline: "AI-powered design editor with team collaboration",
-    desc: "A comprehensive design editor with drag-and-drop interface, template customization, and AI features including background removal and text-to-image generation. Includes full auth, team collaboration, and subscription billing.",
-    tags: ["React", "Node.js", "Stripe", "AI", "Auth"],
-    results: [
-      "AI background removal and text-to-image built in",
-      "Subscription billing with Stripe",
-      "Real-time autosave and team workspaces",
-    ],
+    year: "2024",
+    what: "A Canva-style design tool that runs in the browser, with user accounts, team sharing and paid plans.",
+    proves:
+      "Useful if you need an online store, a membership site or anything with logins and payments.",
+    built: "React · Node.js · Stripe",
     href: "https://creatify-five.vercel.app",
-    color: "from-pink-500/10 to-rose-500/5",
-    iconBg: "bg-pink-500/15 border-pink-500/20",
-    icon: "🎨",
-    year: "2024",
   },
   {
-    num: "04",
     name: "Price-Pair",
-    tagline: "Real-time price comparison with personalized alerts",
-    desc: "A price comparison platform with real-time updates, advanced analytics, and personalized deal alerts. Features country-specific deals, banner customization, and a subscription-based premium tier using Clerk Auth.",
-    tags: ["Next.js", "Clerk", "MongoDB", "Analytics"],
-    results: [
-      "Real-time price updates across multiple sources",
-      "Personalized deal alerts via email",
-      "Country-specific deals and promotions",
-    ],
+    year: "2024",
+    what: "A website that compares prices across stores and emails you when a deal appears.",
+    proves:
+      "Useful if your site needs live-updating information or automatic emails to customers.",
+    built: "Next.js · Clerk · MongoDB",
     href: "https://price-pair.vercel.app",
-    color: "from-amber-500/10 to-orange-500/5",
-    iconBg: "bg-amber-500/15 border-amber-500/20",
-    icon: "💰",
-    year: "2024",
   },
-  // {
-  //   num: "05",
-  //   name: "Watch Tower",
-  //   tagline: "SaaS Discord notification system for business events",
-  //   desc: "A SaaS notification system that fires real-time Discord alerts for critical business events — bug reports, sales, signups. Includes customizable webhooks, notification templates, event filtering, and a user analytics dashboard.",
-  //   tags: ["Next.js", "Node.js", "Discord API", "SaaS"],
-  //   results: [
-  //     "Real-time Discord alerts with sub-second delivery",
-  //     "Customizable webhook and event filtering",
-  //     "User dashboard with delivery analytics",
-  //   ],
-  //   href: "https://www.watchtowerapp.shop",
-  //   color: "from-emerald-500/10 to-teal-500/5",
-  //   iconBg: "bg-emerald-500/15 border-emerald-500/20",
-  //   icon: "🔔",
-  //   year: "2024",
-  // },
   {
-    num: "05",
+    name: "AI JSON Generator",
+    year: "2026",
+    what: "A free tool where developers get sample data instantly, with no signup.",
+    proves:
+      "Shows I can ship fast, simple tools that people actually use, including AI features.",
+    built: "Next.js · Gemini API",
+    href: "https://json-generator-mu.vercel.app",
+  },
+  {
     name: "Twitter Craft",
-    tagline: "AI Twitter bio generator powered by Gemini",
-    desc: "An AI-powered Twitter bio generator that creates engaging, personalized bios based on user prompts using the Gemini API. Built for speed — generate a compelling bio in seconds.",
-    tags: ["Next.js", "Gemini API", "NLP"],
-    results: [
-      "Instant bio generation via Gemini API",
-      "Multiple tone and style options",
-      "One-click copy to clipboard",
-    ],
-    href: "https://twitter-craft.vercel.app",
-    color: "from-sky-500/10 to-blue-500/5",
-    iconBg: "bg-sky-500/15 border-sky-500/20",
-    icon: "✍️",
     year: "2024",
+    what: "Type a few words and get a ready-to-use Twitter bio in seconds.",
+    proves:
+      "Shows I can add AI features to a website in a way that feels instant.",
+    built: "Next.js · Gemini API",
+    href: "https://twitter-craft.vercel.app",
   },
 ];
+
+/* ───────────────────────── PAGE ───────────────────────── */
 
 export default function WorkPage() {
   return (
     <div className="flex flex-col">
-      {/* ── HEADER ───────────────────────────────────────────── */}
-      <section className="relative overflow-hidden px-6 pb-16 pt-28">
+      {/* HEADER */}
+      <section className="relative overflow-hidden px-6 pb-14 pt-28">
         <div className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-blue-600/8 blur-[80px]" />
         <div className="mx-auto max-w-6xl">
           <motion.div
@@ -122,18 +87,12 @@ export default function WorkPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <p className="mb-4 text-xs font-medium uppercase tracking-widest text-blue-500">
-              Work
-            </p>
-            <h1 className="max-w-xl text-4xl font-semibold tracking-tight sm:text-5xl">
-              Projects &{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
-                Case Studies
-              </span>
+            <h1 className="max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              Websites that bring in customers and save you time
             </h1>
-            <p className="mt-4 max-w-lg text-base text-muted-foreground leading-relaxed">
-              A selection of products and tools built from scratch — from solo
-              SaaS apps to AI-powered platforms.
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">
+              Here&apos;s a real client project, what was broken before, and
+              what changed for the owner. My own products are below.
             </p>
           </motion.div>
         </div>
@@ -141,106 +100,195 @@ export default function WorkPage() {
 
       <Separator className="opacity-30" />
 
-      {/* ── PROJECT LIST ─────────────────────────────────────── */}
-      <section className="mx-auto w-full max-w-6xl px-6 py-16">
-        <div className="flex flex-col gap-6">
-          {projects.map((p, i) => (
+      {/* CLIENT STORY */}
+      <section className="mx-auto w-full max-w-6xl px-6 py-14">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="overflow-hidden rounded-2xl border border-emerald-500/25 bg-card/30"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 px-6 py-4 sm:px-8">
+            <div>
+              <h2 className="text-xl font-semibold">{clientStory.name}</h2>
+              <p className="text-sm text-muted-foreground">
+                {clientStory.where}
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/8 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="size-1.5 rounded-full bg-emerald-400" />
+              Real client, live and maintained
+            </span>
+          </div>
+
+          <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
+            {/* Left: the story */}
+            <div className="flex flex-col gap-6">
+              <div>
+                <h3 className="text-sm font-semibold">The problem</h3>
+                <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  {clientStory.before}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold">What I did</h3>
+                <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  {clientStory.did}
+                </p>
+              </div>
+
+              {/* TODO: add the doctor's quote here when you have it */}
+
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <a
+                  href={clientStory.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-border/60 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-secondary/50"
+                >
+                  Visit the live site
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+                <Link
+                  href={clientStory.caseStudyHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/8 px-4 py-2.5 text-sm font-medium text-emerald-600 transition-colors hover:bg-emerald-500/12 dark:text-emerald-400"
+                >
+                  Full case study
+                  <ArrowRight className="size-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: numbers + before/after */}
+            <div className="flex flex-col gap-4">
+              <div className="grid grid-cols-2 gap-3">
+                {clientStory.stats.map((s) => (
+                  <div
+                    key={s.label}
+                    className="rounded-xl border border-border/50 bg-secondary/30 p-4"
+                  >
+                    <div className="text-2xl font-semibold">{s.value}</div>
+                    <div className="mt-0.5 text-xs text-muted-foreground">
+                      {s.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="overflow-hidden rounded-xl border border-border/50">
+                <div className="border-b border-border/40 bg-secondary/30 px-4 py-3">
+                  <p className="mb-2 text-xs font-semibold text-muted-foreground">
+                    Before
+                  </p>
+                  <ul className="flex flex-col gap-1.5">
+                    {clientStory.beforeList.map((t) => (
+                      <li
+                        key={t}
+                        className="flex items-start gap-2 text-xs text-muted-foreground"
+                      >
+                        <span className="mt-0.5 shrink-0 text-red-400">✕</span>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="bg-emerald-500/5 px-4 py-3">
+                  <p className="mb-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    After
+                  </p>
+                  <ul className="flex flex-col gap-1.5">
+                    {clientStory.afterList.map((t) => (
+                      <li
+                        key={t}
+                        className="flex items-start gap-2 text-xs text-muted-foreground"
+                      >
+                        <Check className="mt-0.5 size-3 shrink-0 text-emerald-500" />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3 border-t border-border/40 bg-blue-500/4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p className="text-sm text-muted-foreground">
+              Run a clinic, salon, classes or any appointment-based business?
+              The same system can work for you.
+            </p>
+            <Link
+              href="/get-quote?service=webapp"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+            >
+              Get a free quote
+              <ArrowRight className="size-3.5" />
+            </Link>
+          </div>
+        </motion.div>
+      </section>
+
+      <Separator className="opacity-30" />
+
+      {/* OWN PRODUCTS */}
+      <section className="mx-auto w-full max-w-6xl px-6 py-14">
+        <div className="mb-8">
+          <h2 className="text-2xl font-semibold tracking-tight">
+            Products I built on my own
+          </h2>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+            I build my own tools to keep learning. Each one shows a skill that
+            can go into your website.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {products.map((p, i) => (
             <motion.a
               key={p.name}
               href={p.href}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-              className="group relative overflow-hidden rounded-2xl border border-border/50 bg-card/20 p-6 hover:border-border transition-all sm:p-8"
+              transition={{ duration: 0.4, delay: i * 0.05 }}
+              className="group flex flex-col gap-3 rounded-2xl border border-border/50 bg-card/20 p-6 transition-colors hover:border-border"
             >
-              <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
-                {/* Left — icon + number */}
-                <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
-                  <div
-                    className={cn(
-                      "flex size-12 shrink-0 items-center justify-center rounded-xl border text-xl",
-                      p.iconBg,
-                    )}
-                  >
-                    {p.icon}
-                  </div>
-                  <span className="text-xs font-medium tabular-nums text-muted-foreground lg:mt-1">
-                    {p.num}
-                  </span>
-                </div>
-
-                {/* Center — content */}
-                <div className="flex flex-1 flex-col gap-3">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h2 className="text-lg font-semibold group-hover:text-blue-400 transition-colors">
-                        {p.name}
-                      </h2>
-                      <p className="text-sm text-muted-foreground">
-                        {p.tagline}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-muted-foreground">
-                        {p.year}
-                      </span>
-                      <div className="flex size-7 items-center justify-center rounded-lg border border-border/50 text-muted-foreground group-hover:border-blue-500/30 group-hover:text-blue-400 transition-colors">
-                        <ArrowUpRight className="size-3.5" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
-                    {p.desc}
-                  </p>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mt-1">
-                    {p.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-md border border-border/50 bg-secondary/40 px-2 py-0.5 text-[11px] text-muted-foreground"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right — results */}
-                <div className="lg:w-64 shrink-0">
-                  <div
-                    className={cn(
-                      "rounded-xl border border-border/40 bg-gradient-to-br p-4",
-                      p.color,
-                    )}
-                  >
-                    <p className="mb-3 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                      Highlights
-                    </p>
-                    <ul className="flex flex-col gap-2">
-                      {p.results.map((r) => (
-                        <li
-                          key={r}
-                          className="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed"
-                        >
-                          <span className="mt-1.5 size-1 shrink-0 rounded-full bg-blue-500" />
-                          {r}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="text-base font-semibold transition-colors group-hover:text-blue-400">
+                  {p.name}
+                </h3>
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <span className="text-xs">{p.year}</span>
+                  <ArrowUpRight className="size-3.5 transition-colors group-hover:text-blue-400" />
                 </div>
               </div>
+
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {p.what}
+              </p>
+
+              <p
+                className={cn(
+                  "rounded-lg border border-border/40 bg-secondary/30 px-3 py-2",
+                  "text-xs leading-relaxed text-muted-foreground",
+                )}
+              >
+                {p.proves}
+              </p>
+
+              <p className="mt-auto pt-1 text-[11px] text-muted-foreground/70">
+                Built with {p.built}
+              </p>
             </motion.a>
           ))}
         </div>
       </section>
 
-      {/* ── BOTTOM CTA ───────────────────────────────────────── */}
+      {/* BOTTOM CTA */}
       <div className="mx-6 mb-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -251,25 +299,24 @@ export default function WorkPage() {
         >
           <div className="pointer-events-none absolute -top-12 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full bg-blue-600/10 blur-[60px]" />
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Want to build something like this?
+            Want a website like this for your business?
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Get an AI-generated quote tailored to your project in under 30
-            seconds.
+            Tell me about your business and get a price estimate in 30 seconds.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <a
+            <Link
               href="/get-quote"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
             >
-              Get a Free Quote <ArrowUpRight className="size-3.5" />
-            </a>
-            <a
+              Get a free quote <ArrowRight className="size-3.5" />
+            </Link>
+            <Link
               href="/about"
-              className="inline-flex items-center gap-2 rounded-xl border border-border/60 px-5 py-2.5 text-sm font-medium hover:bg-secondary/50 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl border border-border/60 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-secondary/50"
             >
-              About Zaid Studio
-            </a>
+              About me
+            </Link>
           </div>
         </motion.div>
       </div>

@@ -430,7 +430,7 @@ export default function HomePage() {
             transition={{ duration: 0.4 }}
           >
             <p className="mb-3 text-xs font-medium uppercase tracking-widest text-muted-foreground/50">
-              Personal project · actively maintained
+              Real project · actively maintained
             </p>
 
             <div className="overflow-hidden rounded-xl border border-border/50 bg-card/30">
