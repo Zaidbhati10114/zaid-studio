@@ -92,6 +92,11 @@ export default function RootLayout({
           color: "hsl(var(--foreground))",
         }}
       >
+        <script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="149f3ba8-4d15-4ca7-830d-82b218eb945e"
+        ></script>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
