@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/tooltip";
 import FaqSection from "@/app/components/FaqSection";
 import { cn } from "@/lib/utils";
+import BusinessExplorer from "../components/BusinessExplorer";
 
 const CAL_LINK = "https://cal.com/zaidbhati07/30min";
 
@@ -419,6 +420,7 @@ export default function HomePage() {
           </div>
         </section>
 
+        <BusinessExplorer />
         <Separator className="opacity-30" />
 
         {/* ── CLINIC CARD ──────────────────────────────────────── */}
